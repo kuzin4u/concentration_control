@@ -1,112 +1,105 @@
 # Промпты — ролик 4 «Эпицентр»
 
-К сценарию [ROLIK-4-EPITSENTR.md](ROLIK-4-EPITSENTR.md). Шесть эталонных кадров и тринадцать шотов движения.
+К сценарию [ROLIK-4-EPITSENTR.md](ROLIK-4-EPITSENTR.md). Восемь сцен, тринадцать шотов.
 
-**Линия стиля:** тёплая. Весь ролик — тело и практика, холодной линии в выпуске нет.
-
-**Единство героини:** лицо не описывается текстом, передаётся эталоном `KADR-01-geroinya-ref.jpg` через `image_input`. Так сделано во всех кадрах, где видно лицо.
-
-**Общий негатив для всех кадров:**
-
-```
-text, watermark, logo, distorted anatomy, extra fingers, deformed face, oversaturated, cartoon, illustration, low quality, blurry, duplicate person
-```
-
-**Параметры:** `seedream-5-pro`, 2K, соотношение 9:16, 18 ₽ за кадр. Перед запуском — `lab_quote`, `max_cost_rub` равен котировке.
+Материал двух родов. Часть кадров берётся из готовых карточек проекта Kling (`kling/upload/`), часть генерируется под сцены, которых в карточках нет. Информация из чата ChatGPT + Kling — референс, а не задание: мастер собирается по принятому сценарию.
 
 ---
 
-## Эталонные кадры
+## Визуальный стандарт
 
-### KADR-4-01. Боль в органе — сцена 0
+Взят от карточек, чтобы весь материал читался как один фильм.
 
-Файл: `KADR-4-01-bol-v-organe.jpg` · `image_input`: `KADR-01-geroinya-ref.jpg`
+| Параметр | Значение |
+|---|---|
+| Фон | глубокий тёмно-синий, deep navy |
+| Холодный свет | бирюзовый контровой по профилю |
+| Тёплые акценты | янтарные, сдержанные |
+| Реализм | лицо фотореалистично, свечение — медицинская CGI, без мистики |
+| Героиня | из карточек, передаётся через `image_input` на `K07-dyhanie.jpg` |
 
-```
-Woman in her early forties, dark hair tied back, plain neutral t-shirt, sitting still with eyes closed, head slightly lowered, fingertips resting near her temple. Semi-transparent anatomical rendering of her head in three-quarter profile: a diffuse amber glow spread evenly across the entire skull with no centre, no bright spot, uniformly dispersed like mist inside the head. Dark neutral background. Warm golden amber glow from within, soft enveloping light, intimate close framing, cinematic, photorealistic, anatomical glow
-```
+**Запрет на текст во всех промптах.** В присланном мастере Kling кириллица, нарисованная моделью, развалилась. Титры накладываются при сборке через `drawtext` по `docs/STYLE-BIBLE.md`.
 
----
-
-### KADR-4-02. Внимание на орган целиком — сцена 1
-
-Файл: `KADR-4-02-organ-tselikom.jpg` · `image_input`: `KADR-01-geroinya-ref.jpg`
-
-```
-Same woman, same pose, eyes closed, calm relaxed face. Semi-transparent head in three-quarter profile: the amber glow now even and steady, covering the whole head region as one calm continuous field, smooth and unhurried, still without a centre. Soft breathing stillness. Dark neutral background. Warm golden amber glow from within, soft enveloping light, intimate close framing, cinematic, photorealistic, anatomical glow
-```
+**Запрет на нарастание свечения.** Тестовый шот показал: модель сама разгоняет яркость к концу, янтарь уходит в кислотный оранжевый. Во все промпты движения добавлено `glow intensity stays constant`.
 
 ---
 
-### KADR-4-03. Сужение фокуса — сцена 2
+## Откуда берётся каждая сцена
 
-Файл: `KADR-4-03-suzhenie.jpg`
-
-```
-Semi-transparent human head in three-quarter profile against darkness, no face details visible, anatomical glow only. The amber light contracts inward: concentric rings of glow drawing toward the centre of the temple region, the outer edges of the head fading to deep shadow, the remaining light denser and more compressed toward the middle. Clear inward motion of light. Warm golden amber glow from within, soft enveloping light, cinematic, photorealistic, anatomical glow
-```
-
----
-
-### KADR-4-04. Эпицентр — сцена 3
-
-Файл: `KADR-4-04-epitsentr.jpg`
-
-```
-Semi-transparent human head in three-quarter profile, almost entirely in darkness, only a single dense point of concentrated amber light glowing in the temple region, small and sharply defined, the size of a coin, with a faint halo fading quickly into black. Everything around it dark and quiet. Maximum contrast between the single point and the surrounding darkness. Warm golden amber glow from within, cinematic, photorealistic, anatomical glow
-```
+| Сцена сценария | Источник | Шоты |
+|---|---|---|
+| 0. Боль в органе | N1, новый кадр | 01 |
+| 1. Внимание на орган целиком | N1, тот же кадр | 02 |
+| 2. Сужаем фокус | N2, новый кадр | 03, 04 |
+| 3. Находим эпицентр | N3, новый кадр | 05, 06 |
+| 4. Долгий выдох и задержка | карточка K01 | 07, 08 |
+| 5. Дыхание восстанавливаем | карточка K01 | 09 — снят тестом |
+| 6. Следующий цикл и работа с точкой | N4 и N3 | 10, 11, 12 |
+| 7. Финал | карточка K08 | 13 |
 
 ---
 
-### KADR-4-05. Долгий выдох и задержка — сцены 4 и 5
+## Новые кадры
 
-Файл: `KADR-4-05-vydoh-zaderzhka.jpg` · `image_input`: `KADR-01-geroinya-ref.jpg`
+`seedream-5-pro`, 2K, 9:16, 18 ₽ за кадр, `image_input` = `K07-dyhanie.jpg` для единства героини.
 
-```
-Same woman seen from the front, eyes closed, shoulders dropped, chest visibly lowered at the end of a long exhale, body completely still as if holding on empty lungs. Semi-transparent chest and head: a single dense point of amber light in the temple region burning at its brightest, noticeably more intense than anything else in frame. Deep quiet stillness. Dark neutral background. Warm golden amber glow from within, soft enveloping light, intimate close framing, cinematic, photorealistic, anatomical glow
-```
+**N1 — свечение разлито по всей голове.** Профиль, глаза закрыты, полупрозрачная голова, янтарное свечение ровно по всему объёму, без центра и без яркого пятна, как туман внутри черепа.
 
----
+**N2 — свечение стянуто.** То же, но свечение собралось в плотную зону у виска, концентрический спад к центру, края головы уходят в тень.
 
-### KADR-4-06. Расслабление снаружи внутрь — сцены 6 и 7
+**N3 — эпицентр.** Голова почти целиком в темноте, одна плотная точка янтарного света у виска размером с монету, резкая, с быстро гаснущим ореолом.
 
-Файл: `KADR-4-06-rasslablenie.jpg` · `image_input`: `KADR-01-geroinya-ref.jpg`
-
-```
-Same woman, eyes closed, face completely relaxed, jaw loose, forehead smooth. Semi-transparent head in three-quarter profile: warm amber light entering from the outer edges of the head region — forehead, temple, back of the skull, jaw muscles — flowing inward as soft waves toward a single point of light at the centre, the surrounding muscles visibly releasing as the warmth passes through them. Motion of light directed from outside toward the centre. Warm golden amber glow from within, soft enveloping light, intimate close framing, cinematic, photorealistic, anatomical glow
-```
+**N4 — расслабление снаружи внутрь.** Лицо полностью расслаблено, челюсть отпущена. Тёплый свет входит с краёв области — лоб, висок, затылок, жевательные мышцы — и идёт волнами к точке в центре. Направление движения света читается однозначно: снаружи к центру.
 
 ---
 
-## Шоты движения
+## Шоты
 
-`grom-h3-ultra`, image-to-video от соответствующего эталонного кадра, 5 секунд, 16 ₽ за шот. Тринадцать шотов — 208 ₽.
+`grom-h3-ultra`, вход `first_frame`, 5 секунд, 768p, 9:16, 16 ₽ за шот.
 
-| Шот | Источник | Сцена | Промпт движения |
+Общий хвост всех промптов:
+
+```
+Deep navy background, teal rim light, restrained amber accents, glow intensity stays constant, soft directional light, premium medical documentary cinematography. No text, no letters, no captions, no watermark, no logo, no morphing anatomy, no identity change, no magical rays, no halo, no lotus, no oversaturation.
+```
+
+| № | Кадр | Сцена | Движение |
 |---|---|---|---|
-| S0A | KADR-4-01 | 0 | `the diffuse glow inside the head pulses faintly and unevenly, her chest rises and falls slowly, camera holds still, very slow push in` |
-| S1A | KADR-4-02 | 1 | `the uneven glow settles into one calm even field across the whole head, breathing slows and deepens, camera static` |
-| S2A | KADR-4-03 | 2 | `the amber glow contracts inward, concentric rings drawing toward the temple, outer edges fading into darkness, slow continuous inward motion, camera static` |
-| S2B | KADR-4-03 | 2 | `the contraction continues, the light becoming denser and smaller, the surrounding head almost completely dark, slow push in toward the remaining light` |
-| S3A | KADR-4-04 | 3 | `a single dense point of light emerges and sharpens out of the fading glow, steady and still, faint halo settling around it, camera slowly pushes in` |
-| S3B | KADR-4-04 | 3 | `the point of light holds absolutely steady in the darkness, breathing almost imperceptible, camera static` |
-| S4A | KADR-4-05 | 4 | `her chest lowers slowly through a long exhale, shoulders dropping, the point of light in the temple growing brighter as the exhale continues, camera static` |
-| S4B | KADR-4-05 | 4 | `all movement stops completely on empty lungs, the body perfectly still, the point of light at its most intense, nothing in the frame moves, camera static` |
-| S5A | KADR-4-05 | 5 | `breathing resumes gently, chest rising again, the point of light remaining in place and slightly dimming to a steady level, camera static` |
-| S6A | KADR-4-04 | 6 | `the point of light intensifies again to maximum as concentration returns, surroundings dark, camera slowly pushes in` |
-| S6B | KADR-4-06 | 6 | `warm light enters from the outer edges of the head — forehead, temple, back of skull, jaw — soft waves beginning to move inward, her face releasing, camera static` |
-| S6C | KADR-4-06 | 6 | `the warm waves continue inward through the surrounding muscles and reach the central point, the whole region softening, camera static` |
-| S6D | KADR-4-06 | 6 | `the light contracts inward once more, beginning the next cycle, slow continuous inward motion, camera static` |
-
-**Финал, сцена 7.** Отдельного кадра под неё в смете нет: в сценарии шесть кадров. Финал собирается из `KADR-4-04` — точка в темноте, шот `S3B`, — но в сценарии написано «точка под ладонью». Ладонь в кадре требует седьмого эталона, это ещё 18 ₽ и один шот 16 ₽. Скажете — добавлю; иначе финал идёт без ладони.
+| 01 | N1 | 0 | `the diffuse glow inside the head pulses faintly and unevenly, her breathing slow, camera static` |
+| 02 | N1 | 1 | `the uneven glow settles into one calm even field across the whole head, breathing deepens and slows, camera static` |
+| 03 | N2 | 2 | `the glow contracts inward toward the temple, concentric rings drawing in, outer parts of the head fading to darkness, slow continuous inward motion, camera static` |
+| 04 | N2 | 2 | `the contraction continues, the lit area becoming smaller and denser, very slow push in toward the remaining light` |
+| 05 | N3 | 3 | `a single dense point sharpens out of the fading glow, steady and still, camera slowly pushes in` |
+| 06 | N3 | 3 | `the point of light holds absolutely steady in the darkness, breathing almost imperceptible, camera static` |
+| 07 | K01 | 4 | `her chest lowers slowly through a long exhale, shoulders dropping, the translucent lungs contracting naturally, camera static` |
+| 08 | K01 | 4 | `all movement stops completely on empty lungs, the body perfectly still, nothing in the frame moves, camera static` |
+| 09 | K01 | 5 | `breathing resumes gently, chest rising again, calm steady rhythm, camera almost static` — **снят тестом** |
+| 10 | N3 | 6 | `the point of light intensifies slightly as concentration returns, surroundings dark, camera slowly pushes in` |
+| 11 | N4 | 6 | `warm light enters from the outer edges of the head — forehead, temple, back of skull, jaw — soft waves beginning to move inward, her face releasing, camera static` |
+| 12 | N4 | 6 | `the warm waves continue inward through the surrounding areas and reach the central point, the whole region softening, camera static` |
+| 13 | K08 | 7 | `she stands still, breathing slowly, eyes open and calm, subtle rim light shifting across her shoulders, very slow push in, clean dark space above her head kept empty` |
 
 ---
 
-## Порядок запуска
+## Смета
 
-1. `lab_quote` на каждый кадр, `max_cost_rub` равен котировке.
-2. Шесть кадров `seedream-5-pro`, 2K, 9:16. Проверить лицо на кадрах с `image_input`.
-3. `lab_quote` и генерация тринадцати шотов `grom-h3-ultra` от утверждённых кадров.
-4. Проверить каждый шот: направление движения света должно совпадать с шагом протокола. Сужение — внутрь, расслабление — снаружи внутрь.
+| Позиция | Количество | Цена | Сумма |
+|---|---|---|---|
+| Новые кадры, seedream-5-pro 2K | 4 | 18 ₽ | 72 ₽ |
+| Шоты, grom-h3-ultra 768p 5 с | 13 | 16 ₽ | 208 ₽ |
+| Карточки Kling | 3 использованы | — | 0 ₽ |
+| **Итого** | | | **280 ₽** |
 
-**Итого:** 108 ₽ кадры, 208 ₽ шоты. 316 ₽.
+Из них уже потрачено 16 ₽ на тестовый шот 09 и 72 ₽ на четыре кадра. Остаётся 192 ₽ на двенадцать шотов.
+
+Музыка и шумовой слой — синтезом, бесплатно, скриптами `scripts/make_bed.py` и `scripts/make_music.py`.
+
+---
+
+## Порядок
+
+1. Четыре кадра — запущены.
+2. Приёмка кадров: лицо, направление света, отсутствие текста и свечения-переростка.
+3. Двенадцать шотов от утверждённых кадров и карточек.
+4. Приёмка шотов: направление движения света должно совпадать с шагом протокола. Сужение — внутрь, расслабление — снаружи внутрь.
+5. Сборка: склейка, титры через `drawtext`, озвучка, шумовой слой, музыка, мастеринг −14 LUFS.
