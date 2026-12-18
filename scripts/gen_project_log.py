@@ -30,6 +30,8 @@ DESC = {
  "MONTAZH-v4-MASTER.md": ("выпуск 1", "Финальный монтажный лист первого ролика"),
  "VIDEO_PROMPTS_18.md": ("выпуск 1", "Промпты восемнадцати шотов"),
  "VIDEO_PROMPTS_18 — копия.md": ("выпуск 1", "Дубликат промптов — кандидат на удаление"),
+ "PROMPTY-ROLIK-4.md": ("выпуск 4", "Промпты: шесть эталонных кадров и тринадцать шотов движения, с порядком запуска"),
+ "PROMPTY-ROLIK-4.html": ("выпуск 4", "Те же промпты страницей для чтения"),
  "ROLIK-4-EPITSENTR.html": ("выпуск 4", "Тот же сценарий страницей для чтения, собран конвертером"),
  "scripts/md_to_html.py": ("код", "Конвертер документов проекта из markdown в самодостаточную HTML-страницу"),
  "ROLIK-4-EPITSENTR.md": ("выпуск 4", "Сценарий «Эпицентр»: сведение фокуса в точку, протокол из шести шагов, три парадокса, смета"),
@@ -55,7 +57,7 @@ GROUPS = [
  ("Конфигурация", [f for f in files if f.startswith("config/")]),
  ("Код", [f for f in files if f.startswith("scripts/")] + ["build.sh"]),
  ("Выпуск 3 — Триллион против концентрации", [f for f in files if f.startswith("ИТОГ/")]),
- ("Выпуски 1, 2 и 4", ["ROLIK-4-EPITSENTR.md","ROLIK-4-EPITSENTR.html","README-ROLIK-1.md","MONTAZH-v3.md","MONTAZH-v4-MASTER.md","VIDEO_PROMPTS_18.md","VIDEO_PROMPTS_18 — копия.md","ROLIK-2-DAO.md"]),
+ ("Выпуски 1, 2 и 4", ["ROLIK-4-EPITSENTR.md","ROLIK-4-EPITSENTR.html","PROMPTY-ROLIK-4.md","PROMPTY-ROLIK-4.html","README-ROLIK-1.md","MONTAZH-v3.md","MONTAZH-v4-MASTER.md","VIDEO_PROMPTS_18.md","VIDEO_PROMPTS_18 — копия.md","ROLIK-2-DAO.md"]),
  ("Архив", [f for f in files if f.startswith("_arhiv")]),
 ]
 
