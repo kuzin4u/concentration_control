@@ -74,10 +74,10 @@
       "slug": "epitsentr",
       "title": "Эпицентр",
       "headline": "У боли есть адрес",
-      "status": "смонтирован",
+      "status": "опубликован",
       "duration_sec": 83,
       "produced": "2026-12-18",
-      "published": null,
+      "published": "2026-12-18",
       "cost_rub": 638,
       "assets": {
         "frames": 4,
@@ -92,7 +92,8 @@
         "kling/GENERATSII-ROLIK-4.txt"
       ],
       "line": "практическая",
-      "note": "Эпицентр — правый затылок. Висок отвергнут автором."
+      "note": "Эпицентр — правый затылок. Висок отвергнут автором.",
+      "url": "https://www.instagram.com/p/DhGN21ihxlR/"
     },
     {
       "number": 5,
