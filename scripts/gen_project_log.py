@@ -3,7 +3,7 @@ import io, os, subprocess, html, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # корень репозитория, в любой из копий
 os.chdir(ROOT)
-files = subprocess.run(["git","ls-files"], capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
+files = subprocess.run(["git","-c","core.quotepath=false","ls-files"], capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
 files = [f for f in files if f.strip()]
 
 DESC = {
