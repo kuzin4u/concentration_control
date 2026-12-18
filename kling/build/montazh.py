@@ -11,7 +11,7 @@ SCENES = [
     (["S01"], 0.75, 0.0),   # 0 боль в органе
     (["S02"], 0.75, 0.0),   # 1 внимание на орган целиком
     (["S03", "S04"], 1.0, 0.0),   # 2 сужаем фокус
-    (["S05", "S06"], 1.0, 0.0),   # 3 эпицентр
+    (["S05t", "S06s"], 1.0, 0.0), # 3 эпицентр: наезд обрезан до целой головы
     (["S07", "S08"], 1.0, 2.5),   # 4 выдох и задержка: хвост замирает
     (["S09"], 1.0, 0.0),    # 5 дыхание восстанавливаем
     (["S10", "S11", "S12"], 0.72, 0.0),  # 6 следующий цикл
@@ -49,8 +49,16 @@ def dur(p):
 
 def main():
     os.makedirs("seg", exist_ok=True)
-    VF = (f"scale={W}:{H}:force_original_aspect_ratio=increase,"
-          f"crop={W}:{H},fps={FPS},setsar=1,format=yuv420p")
+    # Инстаграм на странице поста режет 9:16 почти до квадрата и срезает
+    # макушку. Поэтому картинку уменьшаем и опускаем в безопасную зону,
+    # а поля закрываем размытым увеличенным кадром, а не чёрным.
+    SC, TY = 0.85, 370
+    cw, ch = int(W*SC)//2*2, int(H*SC)//2*2
+    VF = (f"split[bg][fg];"
+          f"[bg]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+          f"gblur=sigma=42,eq=brightness=-0.24:saturation=0.65[b];"
+          f"[fg]scale={cw}:{ch}:force_original_aspect_ratio=increase,crop={cw}:{ch}[f];"
+          f"[b][f]overlay=(W-w)/2:{TY},fps={FPS},setsar=1,format=yuv420p")
     starts, t, parts = [], 0.0, []
 
     for i, (shots, speed, freeze) in enumerate(SCENES):
@@ -84,7 +92,7 @@ def main():
             fs = 56 if L <= 20 else (50 if L <= 24 else 44)
             fl.append(
                 f"drawtext=fontfile=font.ttf:textfile={tf}:fontsize={fs}:fontcolor=white:"
-                f"line_spacing=12:text_align=C:x=(w-text_w)/2:y=1510-text_h:"
+                f"line_spacing=12:text_align=C:x=(w-text_w)/2:y=1452-text_h:"
                 f"shadowcolor=black@0.85:shadowx=2:shadowy=3:"
                 f"alpha='if(lt(t,{a}),0,if(lt(t,{a+0.25}),(t-{a})/0.25,"
                 f"if(lt(t,{b-0.25}),1,if(lt(t,{b}),({b}-t)/0.25,0))))':"
