@@ -45,3 +45,14 @@ kling/kontakt-master.jpg
 kling/probe-wm.jpg
 kling/proverka-*.jpg
 !kling/upload/*.jpg
+
+# Сборка выпуска 4: рабочие файлы
+kling/build/seg/
+kling/build/*.wav
+kling/build/*.mp4
+kling/build/font.ttf
+kling/build/spisok.txt
+kling/build/titry.txt
+kling/shoty/
+kling/vo/
+kling/novye/
