@@ -27,3 +27,11 @@ _build-log.txt
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Исключения: готовые материалы выпусков кладём в git.
+# Мастера 1080x1920 остаются вне git — они тяжелее лимита GitHub в 100 МБ
+# и публикуются релизами: gh release create
+# Перечисляем поимённо: выпуск попадает сюда только после публикации.
+!ИТОГ/TRILLION-PROTIV-KONTSENTRATSII-light.mp4
+!ИТОГ/OBLOZHKA-R3*.jpg
+!ИТОГ/MUZYKA-R3.mp3
