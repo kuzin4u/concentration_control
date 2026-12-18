@@ -35,3 +35,13 @@ desktop.ini
 !ИТОГ/TRILLION-PROTIV-KONTSENTRATSII-light.mp4
 !ИТОГ/OBLOZHKA-R3*.jpg
 !ИТОГ/MUZYKA-R3.mp3
+
+# Материал проекта Kling: в git идут только восемь подготовленных карточек,
+# они нужны генератору по публичной ссылке. Оригиналы 3072x5440, расшифровка
+# чата, мастер и рабочие вырезы остаются локально.
+kling/kadry/
+kling/*.docx
+kling/kontakt-master.jpg
+kling/probe-wm.jpg
+kling/proverka-*.jpg
+!kling/upload/*.jpg

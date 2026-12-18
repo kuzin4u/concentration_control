@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Восемнадцать шотов из карточек Kling</title><style>
+:root{--cold:#7FB4CC;--warm:#F2C879;--bg:#0E1419;--panel:#151D24;--line:#223039;--text:#D7E1E8;--dim:#8A9BA8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 "Segoe UI",system-ui,sans-serif;padding:48px 24px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:34px;line-height:1.2;margin:0 0 28px;color:#fff}
+h2{font-size:23px;margin:52px 0 14px;color:#fff;border-bottom:1px solid var(--line);padding-bottom:9px}
+h3{font-size:18px;margin:34px 0 10px;color:var(--cold)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:24px}
+li{margin:0 0 6px}
+strong{color:#fff;font-weight:600}
+code{font:14px "Cascadia Mono",Consolas,monospace;color:var(--warm);background:#1A232A;padding:1.5px 6px;border-radius:4px}
+a{color:var(--cold)}
+hr{border:none;border-top:1px solid var(--line);margin:40px 0}
+table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+th{text-align:left;color:var(--dim);font-weight:500;padding:9px 11px;border-bottom:1px solid var(--line);font-size:13.5px}
+td{padding:10px 11px;border-bottom:1px solid #1B252C;vertical-align:top}
+tr:last-child td{border-bottom:none}
+blockquote{margin:20px 0;padding:14px 18px;background:var(--panel);border-left:3px solid var(--warm);border-radius:0 8px 8px 0;color:var(--dim)}
+blockquote p:last-child{margin:0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Восемнадцать шотов из карточек Kling</h1>
+<p>Материал: восемь эталонных карточек из чата ChatGPT + Kling. Задача по чату — около 18 видеосцен, вертикаль 9:16, примерно 70 секунд, экспорт 1080 × 1920, 24 fps.</p>
+<hr>
+<h2>Что сделано с карточками</h2>
+<p>Карточки пришли размером 3072 × 5440 с водяным знаком KlingAI в правом нижнем углу и значком AI в левом верхнем. Оба знака <strong>обрезаны</strong>, а не замазаны: кадр урезан на 137 пикселей сверху и 229 снизу, затем вырезан центр в пропорции 9:16 и масштабирован в 1080 × 1920. Так не осталось следов интерполяции, которые при анимации расползаются.</p>
+<p>Потеря по ширине около восьми процентов, композиция сохранена.</p>
+<p>Оригиналы лежат в <code>kling/kadry/</code>, подготовленные к анимации — в <code>kling/upload/</code>.</p>
+<hr>
+<h2>Визуальный стандарт, зафиксированный в чате</h2>
+<table><tr><th>Параметр</th><th>Значение</th></tr>
+<tr><td>Фон</td><td>глубокий тёмно-синий, deep navy</td></tr>
+<tr><td>Холодный свет</td><td>бирюзовый, teal</td></tr>
+<tr><td>Тёплые акценты</td><td>янтарные, amber</td></tr>
+<tr><td>Свет</td><td>мягкий направленный, умеренный контраст, без ярких свечений</td></tr>
+<tr><td>Реализм</td><td>лицо — фотореализм, органы и мозг — медицинская CGI, клетки — научная микровизуализация</td></tr>
+<tr><td>Героиня</td><td>одна и та же женщина во всех сценах</td></tr>
+<tr><td>Запрещено</td><td>мистика, магические лучи, ореолы, лотос, йога-символика, текст, логотипы</td></tr>
+</table>
+<p>Общий негатив для всех шотов:</p>
+<p>```<br>text, letters, captions, subtitles, watermark, logo, morphing anatomy, extra limbs, deformed face, identity change, oversaturation, magical rays, halo, lotus, yoga symbols<br>```</p>
+<hr>
+<h2>Шоты</h2>
+<p><code>grom-h3-ultra</code>, image-to-video от карточки через вход <code>first_frame</code>, 5 секунд, 9:16.</p>
+<table><tr><th>№</th><th>Карточка</th><th>Длит.</th><th>Промпт движения</th></tr>
+<tr><td>01</td><td>K01 сердце и лёгкие</td><td>5 с</td><td><code>the woman breathes slowly and calmly, chest rising and falling, the translucent heart and lung overlay pulsing gently in sync, camera almost static with a very slow push in</code></td></tr>
+<tr><td>02</td><td>K01 сердце и лёгкие</td><td>5 с</td><td><code>the heart overlay beats steadily with a soft amber pulse travelling through the vessels, her face remains perfectly still and calm, camera static</code></td></tr>
+<tr><td>03</td><td>K01 сердце и лёгкие</td><td>5 с</td><td><code>slow camera drift upward from the chest overlay to her calm closed-eyed face, breathing continuous, lighting unchanged</code></td></tr>
+<tr><td>04</td><td>K02 мозг</td><td>5 с</td><td><code>slow orbital camera movement around the brain, cortical surface catching soft teal light, subtle amber highlights breathing slowly, no electrical effects</code></td></tr>
+<tr><td>05</td><td>K02 мозг</td><td>5 с</td><td><code>gentle waves of amber light travelling across selected cortical regions, slow and restrained, the brain itself still, camera slowly pushing in</code></td></tr>
+<tr><td>06</td><td>K02 мозг</td><td>5 с</td><td><code>slow push in toward the brainstem at the base of the brain, depth of field shifting, quiet and scientific, camera movement smooth</code></td></tr>
+<tr><td>07</td><td>K03 блуждающий нерв</td><td>5 с</td><td><code>a soft amber impulse travels down the vagus nerve from the brainstem through the neck toward the chest, the body still, camera static</code></td></tr>
+<tr><td>08</td><td>K03 блуждающий нерв</td><td>5 с</td><td><code>the impulse spreads along the fine nerve branches reaching the heart, lungs and digestive tract one after another, slow and ordered, camera static</code></td></tr>
+<tr><td>09</td><td>K03 блуждающий нерв</td><td>5 с</td><td><code>slow camera descent along the nerve path from head to chest, the organs lighting faintly as the camera passes, smooth continuous motion</code></td></tr>
+<tr><td>10</td><td>K04 органы</td><td>5 с</td><td><code>the whole torso breathes slowly, diaphragm moving, organs shifting minimally and naturally with the breath, camera static</code></td></tr>
+<tr><td>11</td><td>K04 органы</td><td>5 с</td><td><code>slow push in toward the centre of the torso, soft amber light settling across the organs as the breathing deepens, camera smooth</code></td></tr>
+<tr><td>12</td><td>K05 клетка</td><td>5 с</td><td><code>slow drift toward the cutaway cell, mitochondria glowing with a steady warm pulse, fine particles floating in the cytoplasm, shallow depth of field</code></td></tr>
+<tr><td>13</td><td>K05 клетка</td><td>5 с</td><td><code>the DNA helix in the background rotates very slowly while the mitochondria pulse in the foreground, scientific and restrained, camera static</code></td></tr>
+<tr><td>14</td><td>K06 практика</td><td>5 с</td><td><code>she sits upright and breathes slowly, one hand on her chest and one on her abdomen rising with the breath, shoulders relaxed, camera static</code></td></tr>
+<tr><td>15</td><td>K06 практика</td><td>5 с</td><td><code>very slow push in toward her calm face and hands, the breathing steady and unhurried, light unchanged, camera smooth</code></td></tr>
+<tr><td>16</td><td>K07 дыхание</td><td>5 с</td><td><code>a long slow exhale in profile, the chest lowering, the translucent lungs and diaphragm contracting naturally, camera static</code></td></tr>
+<tr><td>17</td><td>K07 дыхание</td><td>5 с</td><td><code>the breath settles into a quiet steady rhythm, lungs expanding and contracting gently, soft teal light along her profile, camera almost static</code></td></tr>
+<tr><td>18</td><td>K08 финал</td><td>5 с</td><td><code>she stands still, breathing slowly, eyes open and calm, subtle rim light shifting across her shoulders, camera very slowly pushing in, clean dark space above her head kept empty</code></td></tr>
+</table>
+<p>Итого 90 секунд материала на 70 секунд монтажа — запас на подрезку и переходы.</p>
+<hr>
+<h2>Стоимость</h2>
+<p>Котировки взяты в GPTunnel на 18.12.2026, скидка ключа 60 %.</p>
+<table><tr><th>Вариант</th><th>Цена шота</th><th>18 шотов</th></tr>
+<tr><td>768p</td><td>16 ₽</td><td><strong>288 ₽</strong></td></tr>
+<tr><td>1080p</td><td>28 ₽</td><td><strong>504 ₽</strong></td></tr>
+</table>
+<p>Итоговый экспорт по плану чата — 1080 × 1920. 768p придётся апскейлить при сборке, как делалось в третьем выпуске проекта.</p>
+<hr>
+<h2>Главное замечание по готовому мастеру</h2>
+<p>В присланном тридцатисекундном мастере <strong>надписи сгенерированы моделью и нечитаемы</strong>. Кириллица развалилась:</p>
+<table><tr><th>На экране</th><th>Должно быть</th></tr>
+<tr><td>«начинается не с лвкарств, а с утралания вниманиеи?»</td><td>«не с лекарств, а с управления вниманием?»</td></tr>
+<tr><td>«Мозг — центр уэвллания.»</td><td>«Мозг — центр управления.»</td></tr>
+<tr><td>«иммунитет —диния система регуляции»</td><td>«единая система регуляции»</td></tr>
+<tr><td>«Когда оррним выходит из режима поквииного созздаотоо уюгдний для востаноіению»</td><td>фраза не восстанавливается</td></tr>
+<tr><td>«Регупирность.»</td><td>«Регулярность.»</td></tr>
+</table>
+<p>Правильно прочитались только три строки финала. Плюс в каждом кадре стоит водяной знак KlingAI.</p>
+<p>В таком виде ролик публиковать нельзя. Правило простое и в проекте уже действует: <strong>модель не рисует текст</strong>. Титры накладываются при сборке через <code>drawtext</code>, шрифтом Segoe UI Bold, по параметрам из <code>docs/STYLE-BIBLE.md</code>. Поэтому во всех восемнадцати промптах стоит запрет на текст, а титры лягут поверх при монтаже.</p>
+<footer>Собрано из <code>SHOTY-KLING-18.md</code> · 18.12.2026 · проект «Управление организмом посредством концентрации»</footer>
+</div></body></html>
