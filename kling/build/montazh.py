@@ -2,7 +2,7 @@
 """Сборка выпуска 4 «Эпицентр». Запускать из папки kling/build."""
 import io, os, subprocess, sys
 
-SH = "../shoty"          # исходные шоты
+SH = os.environ.get("SH", "../shoty")  # исходные шоты
 VO = "../vo"             # блоки озвучки
 W, H, FPS = 1080, 1920, 24
 
@@ -32,9 +32,9 @@ TITLES = [
      ("МАКСИМАЛЬНАЯ КОНЦЕНТРАЦИЯ", 4.6, 3.6),
      ("РАБОТАЕМ С ТОЧКОЙ", 8.6, 3.4),
      ("РАССЛАБЛЯЕМ И ОБРАТНО", 12.4, 3.4),
-     ("РАССЛАБЛЯЕМ ОКРУЖАЮЩИЕ МЫШЦЫ\nИ ОБЛАСТИ, ПЕРЕХОДЯ К ЭПИЦЕНТРУ", 16.2, 5.0)],
+     ("РАССЛАБЛЯЕМ ОКРУЖАЮЩИЕ\nМЫШЦЫ И ОБЛАСТИ,\nПЕРЕХОДЯ К ЭПИЦЕНТРУ", 16.2, 5.0)],
     [("КОНЦЕНТРАЦИЯ — МЕТОД", 0.6, 3.2),
-     ("ДОЛГИЙ ВЫДОХ И ЗАДЕРЖКА —\nУСИЛИТЕЛЬ", 4.0, 3.6)],
+     ("ДОЛГИЙ ВЫДОХ И ЗАДЕРЖКА —\nУСИЛИТЕЛЬ", 4.0, 4.4)],
 ]
 
 def run(cmd):
@@ -80,8 +80,10 @@ def main():
             tf = f"seg/t{i:02d}{k}.txt"
             io.open(tf,"w",encoding="utf-8",newline="\n").write(txt)
             a, b = starts[i] + off, starts[i] + off + length
+            L = max(len(x) for x in txt.split("\n"))
+            fs = 56 if L <= 20 else (50 if L <= 24 else 44)
             fl.append(
-                f"drawtext=fontfile=font.ttf:textfile={tf}:fontsize=56:fontcolor=white:"
+                f"drawtext=fontfile=font.ttf:textfile={tf}:fontsize={fs}:fontcolor=white:"
                 f"line_spacing=12:text_align=C:x=(w-text_w)/2:y=1510-text_h:"
                 f"shadowcolor=black@0.85:shadowx=2:shadowy=3:"
                 f"alpha='if(lt(t,{a}),0,if(lt(t,{a+0.25}),(t-{a})/0.25,"
