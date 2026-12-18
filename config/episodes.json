@@ -1,0 +1,88 @@
+{
+  "episodes": [
+    {
+      "number": 1,
+      "slug": "telo-kak-edinaya-sistema",
+      "title": "Тело как единая система",
+      "status": "смонтирован",
+      "duration_sec": 66,
+      "produced": "2026-12-16",
+      "published": null,
+      "cost_rub": 464,
+      "assets": {"frames": 8, "shots": 18},
+      "master": "ИТОГ/VNIMANIE-VNUTR-1080x1920.mp4",
+      "docs": ["README-ROLIK-1.md", "MONTAZH-v4-MASTER.md", "VIDEO_PROMPTS_18.md"],
+      "line": "объяснительная"
+    },
+    {
+      "number": 2,
+      "slug": "dao",
+      "title": "ДАО",
+      "status": "сценарий",
+      "duration_sec": null,
+      "produced": null,
+      "published": null,
+      "cost_rub": 0,
+      "assets": {"frames": 0, "shots": 0},
+      "master": null,
+      "docs": ["ROLIK-2-DAO.md"],
+      "line": "объяснительная",
+      "note": "Сценарий писался до фиксации иерархии метода — требует пересмотра."
+    },
+    {
+      "number": 3,
+      "slug": "trillion-protiv-kontsentratsii",
+      "title": "Триллион против концентрации",
+      "status": "опубликован",
+      "duration_sec": 140,
+      "produced": "2026-12-16",
+      "published": "2026-12-17",
+      "cost_rub": 671,
+      "assets": {"frames": 16, "shots": 20, "voice_blocks": 11},
+      "master": "ИТОГ/TRILLION-PROTIV-KONTSENTRATSII-1080x1920.mp4",
+      "docs": ["ИТОГ/ROLIK-3-TRILLION-PROTIV-KONTSENTRATSII.md", "ИТОГ/MONTAZH-ROLIK-3.md", "ИТОГ/README-ROLIK-3.md"],
+      "line": "объяснительная",
+      "audio": {"lufs": -15.1, "true_peak_db": -1.4, "music": "ля минор", "bed": true}
+    },
+    {
+      "number": 4,
+      "slug": "bol-kak-signal",
+      "title": "Боль как сигнал, который можно выключить",
+      "status": "в плане",
+      "line": "прикладная",
+      "topic": "воротный контроль, нисходящее торможение, вход в боль вниманием вместо избегания"
+    },
+    {
+      "number": 5,
+      "slug": "organ-kotoryy-rabotaet-dolshe",
+      "title": "Орган, который работает дольше",
+      "status": "в плане",
+      "line": "прикладная",
+      "topic": "кровоток, воспаление, износ от хронического напряжения, практика по органам"
+    },
+    {
+      "number": 6,
+      "slug": "son-kak-rezultat",
+      "title": "Сон как результат, а не усилие",
+      "status": "в плане",
+      "line": "прикладная",
+      "topic": "концентрация на теле как вход в сон"
+    },
+    {
+      "number": 7,
+      "slug": "pishchevarenie",
+      "title": "Пищеварение",
+      "status": "в плане",
+      "line": "прикладная",
+      "topic": "самый быстрый отклик на практику, эффект заметен в первые минуты"
+    },
+    {
+      "number": 8,
+      "slug": "chto-mozhno-izmerit-samomu",
+      "title": "Эксперимент: что можно измерить самому",
+      "status": "в плане",
+      "line": "экспериментальная",
+      "topic": "ВСР, пульс, температура пальцев, протокол самонаблюдения на две недели"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "provider": "GPTunneL MCP",
+  "rules": {
+    "quote_before_run": "lab_quote для кадров и видео, app_quote для озвучки; max_cost_rub = charge_rub",
+    "budget_field": "budget_remaining_rub — лимит ключа, не баланс счёта; смотреть can_run",
+    "retry": "отбитый запуск остаётся failed под своим request_id, повтор только с новым"
+  },
+  "models": {
+    "frame": {
+      "id": "seedream-5-pro",
+      "type": "image",
+      "price_rub": 18,
+      "params": {"resolution": "2K", "aspect_ratio": "9:16"}
+    },
+    "shot": {
+      "id": "grom-h3-ultra",
+      "type": "video",
+      "price_rub_5s": 16,
+      "price_rub_10s": 32,
+      "params": {"duration": 5, "resolution": "1080p", "aspect_ratio": "9:16"},
+      "inputs": ["first_frame", "last_frame", "reference_image"]
+    },
+    "voice": {
+      "app": "@TextToSpeechV2",
+      "model": "tts-eleven-v4",
+      "voice_name": "National Geographic",
+      "voice_id": "69e776c297a24533bd8ffcd9",
+      "version": "v4",
+      "price_rub_per_1k_chars": 36,
+      "speech_rate_chars_per_sec": 14.5
+    },
+    "sound_effect": {
+      "app": "@SoundEffect",
+      "price_rub_per_sec": 2.8,
+      "max_duration_sec": 22,
+      "note": "музыку через него не делаем — дорого и швы слышны"
+    }
+  },
+  "music": {
+    "source": "собственный синтез",
+    "script": "scripts/make_music.py",
+    "note": "музыкальных моделей в каталоге GPTunnel нет"
+  },
+  "render": {
+    "resolution": "1080x1920",
+    "fps": 24,
+    "pix_fmt": "yuv420p",
+    "video_codec": "libx264",
+    "crf_segments": 16,
+    "crf_master": 17,
+    "crf_light": 26,
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "sample_rate": 48000,
+    "scale_filter": "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=24,setsar=1,format=yuv420p"
+  },
+  "mix": {
+    "voice_level": 1.0,
+    "bed_level": 0.2,
+    "music_level": 0.32,
+    "sidechain_bed": "threshold=0.03:ratio=8:attack=20:release=350",
+    "sidechain_music": "threshold=0.04:ratio=6:attack=25:release=420",
+    "loudnorm": "I=-14:TP=-1.5:LRA=11",
+    "target_lufs": -15,
+    "max_true_peak_db": -1.4,
+    "tail_silence_sec": 2.0
+  }
+}

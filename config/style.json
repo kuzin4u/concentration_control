@@ -1,0 +1,55 @@
+{
+  "palette": {
+    "cold": {
+      "meaning": "индустрия, деньги, обещание",
+      "temperature_k": [4000, 6500],
+      "suffix": "cold clinical laboratory lighting, steel and cyan palette, hard directional light, volumetric haze, cinematic, photorealistic, shallow depth of field"
+    },
+    "warm": {
+      "meaning": "собственное тело, доступное сейчас",
+      "temperature_k": [2700, 3200],
+      "suffix": "warm golden amber glow from within, soft enveloping light, intimate close framing, cinematic, photorealistic, anatomical glow"
+    },
+    "negative": "text, watermark, logo, distorted anatomy, extra fingers, deformed face, oversaturated, cartoon, illustration, low quality, blurry, duplicate person"
+  },
+  "split_frames": {
+    "rule": "перепад температуры прописывать ЗАГЛАВНЫМИ по каждой половине отдельно",
+    "example": "LEFT HALF: ice-covered cryo capsule, ABSOLUTELY NO WARM TONES. RIGHT HALF: STRONG WARM GOLDEN AMBER light"
+  },
+  "heroine": {
+    "age": "40–45",
+    "look": "тёмные волосы собраны сзади, спокойное лицо без макияжа, простая футболка нейтрального цвета",
+    "consistency": "лицо держится эталонным кадром через image-to-video или reference_image, текстом не описывается"
+  },
+  "titles": {
+    "font": "Segoe UI Bold",
+    "sizes": {"body": 56, "final": 52, "huge": 230, "price": 44},
+    "line_spacing": 12,
+    "align": "center",
+    "shadow": {"color": "black@0.85", "x": 2, "y": 3},
+    "fade_sec": 0.25,
+    "position": {
+      "body": "y=1510-text_h",
+      "final": "y=1470-text_h",
+      "price": "y=1600",
+      "huge": "по центру кадра"
+    },
+    "rule": "блок прижимается нижним краем, фиксированный y выталкивает третью строку в зону интерфейса"
+  },
+  "safe_zones": {
+    "reels_bottom_ui": 1600,
+    "reels_top_ui": 200,
+    "profile_tile": {
+      "visible_width_px": 722,
+      "visible_height_px": 963,
+      "offset_x": 179,
+      "offset_y": 1100,
+      "check": "ffmpeg -i cover.jpg -vf crop=722:963:179:1100,scale=433:578 proba.jpg"
+    }
+  },
+  "cover": {
+    "max_text_width_px": 700,
+    "text_band_y": [1150, 1800],
+    "rule": "кадр выбирать такой, где в полосе плитки нет лица"
+  }
+}
